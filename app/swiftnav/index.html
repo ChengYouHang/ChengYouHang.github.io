@@ -798,6 +798,28 @@
     .cookie-note { right: 12px; left: 12px; bottom: 12px; width: auto; }
   }
 
+  /* ---------- 软件板块 ---------- */
+  .software-section { width: 100%; margin-top: 64px; text-align: left; }
+  .section-title {
+    margin: 0 0 20px; font-size: 12px; font-weight: 700;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--dim);
+  }
+  .sw-card {
+    display: block; width: 100%; padding: 22px 24px;
+    border: 1px solid var(--border); text-decoration: none;
+    transition: border-color .16s, background .16s;
+  }
+  .sw-card:hover { border-color: var(--hover); background: rgba(127,127,127,.06); }
+  .sw-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .sw-name { font-size: 21px; font-weight: 800; color: var(--hover); }
+  .sw-en {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: .16em; color: var(--dim);
+  }
+  .sw-desc { display: block; margin-top: 12px; font-size: 14px; line-height: 1.85; color: var(--muted); }
+  .sw-view { display: block; margin-top: 16px; font-size: 12.5px; font-weight: 700; color: var(--hover); }
+
+
   /* ---------- 速舟下载页主体 ---------- */
   main.swiftnav-main {
     max-width: 1080px;
@@ -933,41 +955,41 @@
 <main id="top" class="swiftnav-main">
   <div class="col-left">
     <div class="hero">
-      <h1>速舟</h1>
+      <h1 data-i18n="software.name">速舟</h1>
       <p class="kicker">SwiftNav · Android Browser</p>
-      <p class="lead">基于 GeckoView 内核的轻量浏览器。<br>网页渲染与桌面端一致，标签页意外关闭后自动恢复。</p>
+      <p class="lead" data-i18n="swiftdl.lead">基于 GeckoView 内核的轻量浏览器。网页渲染与桌面端一致，标签页意外关闭后自动恢复。</p>
     </div>
     <div class="dl-section">
-      <p class="label">Download</p>
+      <p class="label" data-i18n="swiftdl.dl_download">Download</p>
       <a class="btn" id="dl-btn" href="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
          download="SwiftNav-163.0.20261203.6-arm64-v8a.apk"
          data-url="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
-         data-size="101561866">下载 APK · 96.9 MB</a>
+         data-size="101561866" data-i18n="swiftdl.dl_btn">下载 APK · 96.9 MB</a>
       <div class="dl-progress" id="dl-progress"><div class="dl-bar" id="dl-bar"></div></div>
-      <p class="dl-stat" id="dl-stat">8 线程加速下载 · 不跳转网盘</p>
-      <p class="under">微信内打开请点右上角「···」用浏览器打开。</p>
+      <p class="dl-stat" id="dl-stat" data-i18n="swiftdl.dl_status">8 线程加速下载 · 不跳转网盘</p>
+      <p class="under" data-i18n="swiftdl.dl_under">微信内打开请点右上角「···」用浏览器打开。</p>
     </div>
   </div>
   <div class="col-right">
     <div class="dl-section" style="margin-top:0;padding-top:0;border-top:0;">
-      <p class="label">Information</p>
+      <p class="label" data-i18n="swiftdl.dl_info">Information</p>
       <div class="rows">
-        <dl class="row"><dt>版本</dt><dd>163.0.20261203.6</dd></dl>
-        <dl class="row"><dt>大小</dt><dd>96.9 MB / 101,561,866 字节</dd></dl>
-        <dl class="row"><dt>系统</dt><dd>Android 8.0+</dd></dl>
-        <dl class="row"><dt>架构</dt><dd>arm64-v8a</dd></dl>
+        <dl class="row"><dt data-i18n="swiftdl.dl_version">版本</dt><dd>163.0.20261203.6</dd></dl>
+        <dl class="row"><dt data-i18n="swiftdl.dl_size">大小</dt><dd>96.9 MB / 101,561,866 字节</dd></dl>
+        <dl class="row"><dt data-i18n="swiftdl.dl_system">系统</dt><dd>Android 8.0+</dd></dl>
+        <dl class="row"><dt data-i18n="swiftdl.dl_arch">架构</dt><dd>arm64-v8a</dd></dl>
         <dl class="row wide"><dt>SHA-256</dt><dd class="mono">fa3b0e5da3808197d9efb8dfcefd2e84876954dfd0affb6f8904e175cdf87e02</dd></dl>
       </div>
     </div>
     <div class="dl-section">
-      <p class="label">Install</p>
+      <p class="label" data-i18n="swiftdl.dl_install">Install</p>
       <ol class="steps">
-        <li>点击上方按钮下载 APK</li>
-        <li>在通知栏或「文件管理 → 下载」中打开</li>
-        <li>提示禁止安装时，去设置允许「来自此来源的应用」</li>
-        <li>安装后首次启动需要几秒初始化内核</li>
+        <li data-i18n="swiftdl.dl_step1">点击上方按钮下载 APK</li>
+        <li data-i18n="swiftdl.dl_step2">在通知栏或「文件管理 → 下载」中打开</li>
+        <li data-i18n="swiftdl.dl_step3">提示禁止安装时，去设置允许「来自此来源的应用」</li>
+        <li data-i18n="swiftdl.dl_step4">安装后首次启动需要几秒初始化内核</li>
       </ol>
-      <p class="note">安装包未上架应用商店，首次安装时系统可能提示「未知来源」或「未经安全检测」，属正常现象。</p>
+      <p class="note" data-i18n="swiftdl.dl_note">安装包未上架应用商店，首次安装时系统可能提示「未知来源」或「未经安全检测」，属正常现象。</p>
     </div>
   </div>
 </main>
@@ -1070,6 +1092,36 @@
       subtitle: '学生开发者 & Minecraft 模组作者',
       title: '速舟 SWIFTNAV',
       intro: '初中生开发者，开发 Minecraft 1.20.1 模组与各类小型软件。模组和软件均在本站提供下载；全部项目采用 MIT 协议开源，代码托管于 GitHub。',
+      software: {
+        title: '软件',
+        name: '速舟',
+        desc: '基于 GeckoView 内核的轻量安卓浏览器，网页渲染与桌面端一致，标签页意外关闭后自动恢复。',
+        view: '查看下载 →'
+      },
+      swiftdl: {
+        dl_lead: '基于 GeckoView 内核的轻量浏览器。网页渲染与桌面端一致，标签页意外关闭后自动恢复。',
+        dl_download: '下载',
+        dl_btn: '下载 APK · 96.9 MB',
+        dl_status: '8 线程加速下载 · 不跳转网盘',
+        dl_under: '微信内打开请点右上角「···」用浏览器打开。',
+        dl_info: '信息',
+        dl_version: '版本',
+        dl_size: '大小',
+        dl_system: '系统',
+        dl_arch: '架构',
+        dl_install: '安装',
+        dl_step1: '点击上方按钮下载 APK',
+        dl_step2: '在通知栏或「文件管理 → 下载」中打开',
+        dl_step3: '提示禁止安装时，去设置允许「来自此来源的应用」',
+        dl_step4: '安装后首次启动需要几秒初始化内核',
+        dl_note: '安装包未上架应用商店，首次安装时系统可能提示「未知来源」或「未经安全检测」，属正常现象。',
+        dl_connecting: '正在建立 8 路连接…',
+        dl_progress: '8 路并行下载中',
+        dl_merging: '合并文件中…',
+        dl_done: '下载完成',
+        dl_done_suffix: '已保存到下载目录',
+        dl_fallback: '加速不可用 · 正在用普通方式下载'
+      },
       cookie: {
         text: '本站使用 Cookie 记住你的偏好。',
         allow: '允许',
@@ -1095,6 +1147,36 @@
       subtitle: '學生開發者 & Minecraft 模組作者',
       title: '速舟 SWIFTNAV',
       intro: '國中生開發者，開發 Minecraft 1.20.1 模組與各類小型軟體。模組與軟體均在本站提供下載；全部專案採用 MIT 協議開源，程式碼託管於 GitHub。',
+      software: {
+        title: '軟體',
+        name: '速舟',
+        desc: '基於 GeckoView 核心的輕量安卓瀏覽器，網頁渲染與桌面端一致，分頁意外關閉後自動恢復。',
+        view: '查看下載 →'
+      },
+      swiftdl: {
+        dl_lead: '基於 GeckoView 核心的輕量瀏覽器。網頁渲染與桌面端一致，分頁意外關閉後自動恢復。',
+        dl_download: '下載',
+        dl_btn: '下載 APK · 96.9 MB',
+        dl_status: '8 執行緒加速下載 · 不跳轉網盤',
+        dl_under: '微信內開啟請點右上角「···」用瀏覽器開啟。',
+        dl_info: '資訊',
+        dl_version: '版本',
+        dl_size: '大小',
+        dl_system: '系統',
+        dl_arch: '架構',
+        dl_install: '安裝',
+        dl_step1: '點擊上方按鈕下載 APK',
+        dl_step2: '在通知欄或「檔案管理 → 下載」中開啟',
+        dl_step3: '提示禁止安裝時，前往設定允許「來自此來源的應用程式」',
+        dl_step4: '安裝後首次啟動需要幾秒初始化核心',
+        dl_note: '安裝包未上架應用程式商店，首次安裝時系統可能提示「未知來源」或「未經安全檢測」，屬正常現象。',
+        dl_connecting: '正在建立 8 路連線…',
+        dl_progress: '8 路平行下載中',
+        dl_merging: '合併檔案中…',
+        dl_done: '下載完成',
+        dl_done_suffix: '已儲存至下載目錄',
+        dl_fallback: '加速不可用 · 正在用普通方式下載'
+      },
       cookie: {
         text: '本站使用 Cookie 記住你的偏好。',
         allow: '允許',
@@ -1120,6 +1202,36 @@
       subtitle: 'Student Developer & Minecraft Mod Author',
       title: '速舟 SWIFTNAV',
       intro: 'A junior-high student developer building Minecraft 1.20.1 mods and small utilities. Both mods and software are available for download on this site; every project is MIT-licensed and hosted on GitHub.',
+      software: {
+        title: 'Software',
+        name: 'SwiftNav',
+        desc: 'A lightweight Android browser built on GeckoView — desktop-consistent rendering and automatic tab restore.',
+        view: 'View download →'
+      },
+      swiftdl: {
+        dl_lead: 'A lightweight browser built on GeckoView. Web pages render like on desktop, and tabs are restored automatically if closed unexpectedly.',
+        dl_download: 'Download',
+        dl_btn: 'Download APK · 96.9 MB',
+        dl_status: '8-thread accelerated download · no third-party link',
+        dl_under: 'Opening in WeChat? Tap “···” and open in browser.',
+        dl_info: 'Information',
+        dl_version: 'Version',
+        dl_size: 'Size',
+        dl_system: 'Android',
+        dl_arch: 'Architecture',
+        dl_install: 'Install',
+        dl_step1: 'Tap the download button above',
+        dl_step2: 'Open it from notifications or Files → Downloads',
+        dl_step3: 'If installation is blocked, enable “install from this source” in Settings',
+        dl_step4: 'First launch takes a few seconds to initialize the engine',
+        dl_note: 'This APK is not on any app store, so your system may warn about “unknown source” or “unverified app” on first install — that is normal.',
+        dl_connecting: 'Establishing 8 connections…',
+        dl_progress: 'Downloading · 8 threads',
+        dl_merging: 'Merging file…',
+        dl_done: 'Download complete',
+        dl_done_suffix: 'saved to Downloads',
+        dl_fallback: 'Acceleration unavailable · falling back to normal download'
+      },
       cookie: {
         text: 'This site uses cookies to remember your preferences.',
         allow: 'Allow',
@@ -1145,6 +1257,36 @@
       subtitle: 'Student Developer & Minecraft Mod Author',
       title: '速舟 SWIFTNAV',
       intro: 'A junior-high student developer building Minecraft 1.20.1 mods and small utilities. Both mods and software are available for download on this site; every project is MIT-licensed and hosted on GitHub.',
+      software: {
+        title: 'Software',
+        name: 'SwiftNav',
+        desc: 'A lightweight Android browser built on GeckoView — desktop-consistent rendering and automatic tab restore.',
+        view: 'View download →'
+      },
+      swiftdl: {
+        dl_lead: 'A lightweight browser built on GeckoView. Web pages render like on desktop, and tabs are restored automatically if closed unexpectedly.',
+        dl_download: 'Download',
+        dl_btn: 'Download APK · 96.9 MB',
+        dl_status: '8-thread accelerated download · no third-party link',
+        dl_under: 'Opening in WeChat? Tap “···” and open in browser.',
+        dl_info: 'Information',
+        dl_version: 'Version',
+        dl_size: 'Size',
+        dl_system: 'Android',
+        dl_arch: 'Architecture',
+        dl_install: 'Install',
+        dl_step1: 'Tap the download button above',
+        dl_step2: 'Open it from notifications or Files → Downloads',
+        dl_step3: 'If installation is blocked, enable “install from this source” in Settings',
+        dl_step4: 'First launch takes a few seconds to initialise the engine',
+        dl_note: 'This APK is not on any app store, so your system may warn about “unknown source” or “unverified app” on first install — that is normal.',
+        dl_connecting: 'Establishing 8 connections…',
+        dl_progress: 'Downloading · 8 threads',
+        dl_merging: 'Merging file…',
+        dl_done: 'Download complete',
+        dl_done_suffix: 'saved to Downloads',
+        dl_fallback: 'Acceleration unavailable · falling back to normal download'
+      },
       cookie: {
         text: 'This site uses cookies to remember your preferences.',
         allow: 'Allow',
@@ -1170,6 +1312,36 @@
       subtitle: 'Développeur étudiant & auteur de mods Minecraft',
       title: '速舟 SWIFTNAV',
       intro: "Développeur collégien : je crée des mods Minecraft 1.20.1 et de petits logiciels. Les mods comme les logiciels sont téléchargeables sur ce site ; tous les projets sont open source sous licence MIT et hébergés sur GitHub.",
+      software: {
+        title: 'Logiciels',
+        name: 'SwiftNav',
+        desc: 'Un navigateur Android léger basé sur GeckoView : rendu identique au bureau et restauration automatique des onglets.',
+        view: 'Voir le téléchargement →'
+      },
+      swiftdl: {
+        dl_lead: "Un navigateur léger basé sur GeckoView. Les pages s'affichent comme sur ordinateur et les onglets sont restaurés automatiquement.",
+        dl_download: 'Télécharger',
+        dl_btn: "Télécharger l'APK · 96,9 Mo",
+        dl_status: 'Téléchargement accéléré sur 8 threads · aucun lien tiers',
+        dl_under: 'Ouvert dans WeChat ? Appuyez sur «···» et ouvrez dans le navigateur.',
+        dl_info: 'Informations',
+        dl_version: 'Version',
+        dl_size: 'Taille',
+        dl_system: 'Système',
+        dl_arch: 'Architecture',
+        dl_install: 'Installation',
+        dl_step1: 'Appuyez sur le bouton de téléchargement ci-dessus',
+        dl_step2: 'Ouvrez-le depuis les notifications ou Fichiers → Téléchargements',
+        dl_step3: "Si l'installation est bloquée, autorisez «installer depuis cette source» dans les paramètres",
+        dl_step4: 'Le premier lancement prend quelques secondes pour initialiser le moteur',
+        dl_note: "Cet APK n'est pas sur les stores ; votre système peut afficher un avertissement «source inconnue» lors de la première installation — c'est normal.",
+        dl_connecting: 'Établissement de 8 connexions…',
+        dl_progress: 'Téléchargement · 8 threads',
+        dl_merging: 'Fusion du fichier…',
+        dl_done: 'Téléchargement terminé',
+        dl_done_suffix: 'enregistré dans Téléchargements',
+        dl_fallback: 'Accélération indisponible · retour au téléchargement normal'
+      },
       cookie: {
         text: 'Ce site utilise des cookies pour mémoriser vos préférences.',
         allow: 'Autoriser',
@@ -1195,6 +1367,36 @@
       subtitle: 'Studentischer Entwickler & Minecraft-Mod-Autor',
       title: '速舟 SWIFTNAV',
       intro: 'Schüler und Entwickler: Ich baue Minecraft-1.20.1-Mods und kleine Programme. Mods und Software gibt es beide hier zum Download; alle Projekte sind unter MIT-Lizenz open source und auf GitHub gehostet.',
+      software: {
+        title: 'Software',
+        name: 'SwiftNav',
+        desc: 'Ein leichter Android-Browser auf GeckoView-Basis — Darstellung wie am Desktop und automatische Tab-Wiederherstellung.',
+        view: 'Download ansehen →'
+      },
+      swiftdl: {
+        dl_lead: 'Ein leichter Browser auf GeckoView-Basis. Seiten werden wie am Desktop dargestellt, und Tabs werden nach unerwartetem Schließen automatisch wiederhergestellt.',
+        dl_download: 'Herunterladen',
+        dl_btn: 'APK herunterladen · 96,9 MB',
+        dl_status: '8-Thread-beschleunigter Download · kein Drittanbieter-Link',
+        dl_under: 'In WeChat geöffnet? Tippe auf „···“ und öffne im Browser.',
+        dl_info: 'Informationen',
+        dl_version: 'Version',
+        dl_size: 'Größe',
+        dl_system: 'System',
+        dl_arch: 'Architektur',
+        dl_install: 'Installation',
+        dl_step1: 'Tippe oben auf den Download-Button',
+        dl_step2: 'Öffne die Datei über Benachrichtigungen oder Dateien → Downloads',
+        dl_step3: 'Wenn die Installation blockiert ist, erlaube „Installation aus dieser Quelle“ in den Einstellungen',
+        dl_step4: 'Der erste Start braucht einige Sekunden zum Initialisieren der Engine',
+        dl_note: 'Diese APK ist nicht in einem App-Store; beim ersten Installieren warnt dein System eventuell vor „unbekannter Quelle“ — das ist normal.',
+        dl_connecting: '8 Verbindungen werden aufgebaut…',
+        dl_progress: 'Download · 8 Threads',
+        dl_merging: 'Datei wird zusammengefügt…',
+        dl_done: 'Download abgeschlossen',
+        dl_done_suffix: 'in Downloads gespeichert',
+        dl_fallback: 'Beschleunigung nicht verfügbar · normaler Download'
+      },
       cookie: {
         text: 'Diese Website verwendet Cookies, um Ihre Einstellungen zu speichern.',
         allow: 'Erlauben',
@@ -1220,6 +1422,36 @@
       subtitle: '学生開発者 & Minecraft モッド作者',
       title: '速舟 SWIFTNAV',
       intro: '中学生開発者。Minecraft 1.20.1 の Mod と小規模なソフトウェアを開発しています。Mod もソフトウェアも当サイトからダウンロードできます。すべてのプロジェクトは MIT ライセンスでオープンソース化し、GitHub で公開しています。',
+      software: {
+        title: 'ソフトウェア',
+        name: 'SwiftNav',
+        desc: 'GeckoView ベースの軽量 Android ブラウザ。デスクトップと同じ描画で、タブが予期せず閉じても自動復元。',
+        view: 'ダウンロードを見る →'
+      },
+      swiftdl: {
+        dl_lead: 'GeckoView ベースの軽量ブラウザ。ウェブページはデスクトップと同じように描画され、タブが予期せず閉じても自動で復元されます。',
+        dl_download: 'ダウンロード',
+        dl_btn: 'APK をダウンロード · 96.9 MB',
+        dl_status: '8 スレッド並列ダウンロード · サードパーティリンクなし',
+        dl_under: 'WeChat で開いている場合は「···」をタップしてブラウザで開いてください。',
+        dl_info: '情報',
+        dl_version: 'バージョン',
+        dl_size: 'サイズ',
+        dl_system: 'システム',
+        dl_arch: 'アーキテクチャ',
+        dl_install: 'インストール',
+        dl_step1: '上のダウンロードボタンをタップ',
+        dl_step2: '通知または「ファイル → ダウンロード」から開く',
+        dl_step3: 'インストールがブロックされる場合は、設定で「このソースからのインストール」を許可',
+        dl_step4: '初回起動時はエンジンの初期化に数秒かかります',
+        dl_note: 'この APK はストアに公開されていないため、初回インストール時に「不明なソース」と警告が出ることがありますが、正常です。',
+        dl_connecting: '8 接続を確立中…',
+        dl_progress: 'ダウンロード中 · 8 スレッド',
+        dl_merging: 'ファイルを結合中…',
+        dl_done: 'ダウンロード完了',
+        dl_done_suffix: 'ダウンロードフォルダに保存しました',
+        dl_fallback: '高速化を利用できません · 通常ダウンロードに切り替えます'
+      },
       cookie: {
         text: 'このサイトは Cookie を使用して設定を保存します。',
         allow: '許可',
@@ -1245,6 +1477,36 @@
       subtitle: '학생 개발자 & Minecraft 모드 제작자',
       title: '速舟 SWIFTNAV',
       intro: '중학생 개발자로, Minecraft 1.20.1 모드와 각종 소형 소프트웨어를 개발합니다. 모드와 소프트웨어 모두 이 사이트에서 내려받을 수 있습니다. 모든 프로젝트는 MIT 라이선스로 오픈소스이며 GitHub에 호스팅됩니다.',
+      software: {
+        title: '소프트웨어',
+        name: 'SwiftNav',
+        desc: 'GeckoView 기반 경량 Android 브라우저 — 데스크톱과 동일한 렌더링, 탭 자동 복원.',
+        view: '다운로드 보기 →'
+      },
+      swiftdl: {
+        dl_lead: 'GeckoView 기반의 가벼운 브라우저입니다. 웹 페이지가 데스크톱과 동일하게 표시되며, 탭이 예기치 않게 닫혀도 자동으로 복원됩니다.',
+        dl_download: '다운로드',
+        dl_btn: 'APK 다운로드 · 96.9 MB',
+        dl_status: '8스레드 가속 다운로드 · 타사 링크 없음',
+        dl_under: 'WeChat에서 열었다면 «···»를 눌러 브라우저에서 여세요.',
+        dl_info: '정보',
+        dl_version: '버전',
+        dl_size: '크기',
+        dl_system: '시스템',
+        dl_arch: '아키텍처',
+        dl_install: '설치',
+        dl_step1: '위의 다운로드 버튼을 누르세요',
+        dl_step2: '알림 또는 «파일 → 다운로드»에서 열세요',
+        dl_step3: '설치가 차단되면 설정에서 «이 출처에서 설치 허용»을 켜세요',
+        dl_step4: '첫 실행 시 엔진 초기화에 몇 초가 걸립니다',
+        dl_note: '이 APK는 앱스토어에 없어 첫 설치 시 «알 수 없는 출처» 경고가 뜰 수 있지만 정상입니다.',
+        dl_connecting: '8개 연결 설정 중…',
+        dl_progress: '다운로드 중 · 8스레드',
+        dl_merging: '파일 합치는 중…',
+        dl_done: '다운로드 완료',
+        dl_done_suffix: '다운로드 폴더에 저장됨',
+        dl_fallback: '가속을 사용할 수 없음 · 일반 다운로드로 전환'
+      },
       cookie: {
         text: '이 사이트는 쿠키를 사용해 설정을 저장합니다.',
         allow: '허용',
@@ -1270,6 +1532,36 @@
       subtitle: 'Desarrollador estudiante y autor de mods de Minecraft',
       title: '速舟 SWIFTNAV',
       intro: 'Desarrollador de secundaria: creo mods de Minecraft 1.20.1 y pequeños programas. Tanto los mods como el software se pueden descargar en este sitio; todos los proyectos son open source bajo licencia MIT y están alojados en GitHub.',
+      software: {
+        title: 'Software',
+        name: 'SwiftNav',
+        desc: 'Un navegador Android ligero basado en GeckoView: renderizado como en escritorio y restauración automática de pestañas.',
+        view: 'Ver descarga →'
+      },
+      swiftdl: {
+        dl_lead: 'Un navegador ligero basado en GeckoView. Las páginas se muestran como en escritorio y las pestañas se restauran automáticamente si se cierran.',
+        dl_download: 'Descargar',
+        dl_btn: 'Descargar APK · 96,9 MB',
+        dl_status: 'Descarga acelerada en 8 hilos · sin enlaces de terceros',
+        dl_under: '¿Abierto en WeChat? Pulsa «···» y abre en el navegador.',
+        dl_info: 'Información',
+        dl_version: 'Versión',
+        dl_size: 'Tamaño',
+        dl_system: 'Sistema',
+        dl_arch: 'Arquitectura',
+        dl_install: 'Instalar',
+        dl_step1: 'Pulsa el botón de descarga de arriba',
+        dl_step2: 'Ábrelo desde notificaciones o Archivos → Descargas',
+        dl_step3: 'Si se bloquea la instalación, activa «instalar desde esta fuente» en Ajustes',
+        dl_step4: 'El primer inicio tarda unos segundos en inicializar el motor',
+        dl_note: 'Este APK no está en tiendas; el sistema puede avisar de «origen desconocido» al instalar por primera vez — es normal.',
+        dl_connecting: 'Estableciendo 8 conexiones…',
+        dl_progress: 'Descargando · 8 hilos',
+        dl_merging: 'Uniendo archivo…',
+        dl_done: 'Descarga completada',
+        dl_done_suffix: 'guardado en Descargas',
+        dl_fallback: 'Aceleración no disponible · usando descarga normal'
+      },
       cookie: {
         text: 'Este sitio usa cookies para recordar tus preferencias.',
         allow: 'Permitir',
@@ -1295,6 +1587,36 @@
       subtitle: 'Студент-разработчик и автор модов для Minecraft',
       title: '速舟 SWIFTNAV',
       intro: 'Разработчик-школьник: делаю моды для Minecraft 1.20.1 и небольшие программы. И моды, и программы можно скачать на этом сайте; все проекты с открытым исходным кодом под лицензией MIT, размещены на GitHub.',
+      software: {
+        title: 'Софт',
+        name: 'SwiftNav',
+        desc: 'Лёгкий браузер для Android на базе GeckoView — отображение как на ПК и автоматическое восстановление вкладок.',
+        view: 'Скачать →'
+      },
+      swiftdl: {
+        dl_lead: 'Лёгкий браузер на базе GeckoView. Страницы отображаются как на компьютере, а вкладки восстанавливаются автоматически после закрытия.',
+        dl_download: 'Скачать',
+        dl_btn: 'Скачать APK · 96,9 МБ',
+        dl_status: 'Ускоренная загрузка в 8 потоков · без сторонних ссылок',
+        dl_under: 'Открыто в WeChat? Нажмите «···» и откройте в браузере.',
+        dl_info: 'Информация',
+        dl_version: 'Версия',
+        dl_size: 'Размер',
+        dl_system: 'Система',
+        dl_arch: 'Архитектура',
+        dl_install: 'Установка',
+        dl_step1: 'Нажмите кнопку загрузки выше',
+        dl_step2: 'Откройте файл через уведомления или Файлы → Загрузки',
+        dl_step3: 'Если установка заблокирована, включите «установку из этого источника» в настройках',
+        dl_step4: 'Первый запуск занимает несколько секунд для инициализации движка',
+        dl_note: 'Этот APK нет в магазинах, поэтому при первой установке система может предупредить о «неизвестном источнике» — это нормально.',
+        dl_connecting: 'Установка 8 соединений…',
+        dl_progress: 'Загрузка · 8 потоков',
+        dl_merging: 'Объединение файла…',
+        dl_done: 'Загрузка завершена',
+        dl_done_suffix: 'сохранено в Загрузки',
+        dl_fallback: 'Ускорение недоступно · обычная загрузка'
+      },
       cookie: {
         text: 'Сайт использует cookie для сохранения настроек.',
         allow: 'Разрешить',
@@ -1768,13 +2090,22 @@
   function fmt(n){ return (n/1048576).toFixed(1)+' MB'; }
   function setStat(t){ if(stat) stat.textContent = t; }
   function setBar(p){ if(bar) bar.style.width = Math.max(0,Math.min(100,p)).toFixed(1)+'%'; }
+  // 取当前语言的动态文案（i18n 主脚本把语言写在 documentElement.lang）
+  function T(key){
+    try {
+      var code = document.documentElement.lang || 'zh-CN';
+      var dict = (window.I18N && (I18N[code] || I18N['en-US'])) || null;
+      if(dict && dict.swiftdl && dict.swiftdl[key]) return dict.swiftdl[key];
+    } catch(e){}
+    return '';
+  }
 
   function fallback(reason){
     if(fallbackDone) return;
     fallbackDone = true;
     btn.disabled = false;
     setBar(0);
-    setStat('加速不可用 · 正在用普通方式下载');
+    setStat(T('dl_fallback') || '加速不可用 · 正在用普通方式下载');
     var a = document.createElement('a');
     a.href = url; a.download = fname;
     document.body.appendChild(a); a.click(); a.remove();
@@ -1786,7 +2117,7 @@
     running = true;
     btn.disabled = true;
     setBar(0);
-    setStat('正在建立 '+PARTS+' 路连接…');
+    setStat((T('dl_connecting') || '正在建立连接…') + ' ' + PARTS);
 
     fetch(url, {headers:{Range:'bytes=0-0'}, cache:'no-store'})
       .then(function(r){
@@ -1800,7 +2131,7 @@
         var chunk = Math.ceil(total / PARTS);
         var got = 0, bufs = new Array(PARTS), jobs = [];
 
-        setStat(PARTS+' 路并行下载中 · '+fmt(total));
+        setStat((T('dl_progress') || '并行下载中') + ' · ' + PARTS + ' · ' + fmt(total));
 
         for(var i=0;i<PARTS;i++){
           (function(idx){
@@ -1818,7 +2149,7 @@
                   got++;
                   var pct = Math.round(got/PARTS*100);
                   setBar(pct);
-                  setStat(PARTS+' 路并行下载中 · '+pct+'%');
+                  setStat((T('dl_progress') || '并行下载中') + ' · ' + PARTS + ' · ' + pct + '%');
                 })
             );
           })(i);
@@ -1828,7 +2159,7 @@
           var sum = 0;
           for(var k=0;k<bufs.length;k++) sum += (bufs[k] ? bufs[k].byteLength : 0);
           if(sum !== total) throw new Error('size-mismatch-'+sum);
-          setStat('合并文件中…');
+          setStat(T('dl_merging') || '合并文件中…');
           var blob = new Blob(bufs, {type:'application/vnd.android.package-archive'});
           var obj = URL.createObjectURL(blob);
           var a = document.createElement('a');
@@ -1836,7 +2167,7 @@
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(function(){ URL.revokeObjectURL(obj); }, 60000);
           setBar(100);
-          setStat('下载完成 · '+fmt(total)+' · 已保存到下载目录');
+          setStat((T('dl_done') || '下载完成') + ' · ' + fmt(total) + ' · ' + (T('dl_done_suffix') || '已保存到下载目录'));
           running = false;
         });
       })
