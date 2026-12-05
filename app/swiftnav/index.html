@@ -872,9 +872,6 @@
     transition: opacity .14s;
   }
   .btn:hover { opacity: .82; }
-  .btn:disabled { opacity: .55; cursor: default; }
-  .dl-progress { height: 3px; background: var(--border); margin-top: 14px; }
-  .dl-bar { height: 100%; width: 0; background: var(--hover); transition: width .2s linear; }
   .dl-stat { margin: 10px 0 0; font-size: 12px; color: var(--dim); min-height: 1.3em; font-variant-numeric: tabular-nums; }
   .under { margin: 14px 0 0; font-size: 12.5px; color: var(--dim); line-height: 1.8; }
   .rows { margin: 0; }
@@ -972,12 +969,10 @@
     </div>
     <div class="dl-section">
       <p class="label" data-i18n="swiftdl.dl_download">Download</p>
-      <a class="btn" id="dl-btn" href="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
+      <a class="btn" href="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
          download="SwiftNav-163.0.20261203.6-arm64-v8a.apk"
-         data-url="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
-         data-size="101561866" data-i18n="swiftdl.dl_btn">下载 APK · 96.9 MB</a>
-      <div class="dl-progress" id="dl-progress"><div class="dl-bar" id="dl-bar"></div></div>
-      <p class="dl-stat" id="dl-stat" data-i18n="swiftdl.dl_status">8 线程加速下载 · 不跳转网盘</p>
+         data-i18n="swiftdl.dl_btn">下载 APK · 96.9 MB</a>
+      <p class="dl-stat" data-i18n="swiftdl.dl_status">直接下载 · 不跳转网盘</p>
       <p class="under" data-i18n="swiftdl.dl_under">微信内打开请点右上角「···」用浏览器打开。</p>
     </div>
   </div>
@@ -1113,7 +1108,7 @@
         dl_lead: '基于 GeckoView 内核的轻量浏览器。网页渲染与桌面端一致，标签页意外关闭后自动恢复。',
         dl_download: '下载',
         dl_btn: '下载 APK · 96.9 MB',
-        dl_status: '8 线程加速下载 · 不跳转网盘',
+        dl_status: '直接下载 · 不跳转网盘',
         dl_under: '微信内打开请点右上角「···」用浏览器打开。',
         dl_info: '信息',
         dl_version: '版本',
@@ -1168,7 +1163,7 @@
         dl_lead: '基於 GeckoView 核心的輕量瀏覽器。網頁渲染與桌面端一致，分頁意外關閉後自動恢復。',
         dl_download: '下載',
         dl_btn: '下載 APK · 96.9 MB',
-        dl_status: '8 執行緒加速下載 · 不跳轉網盤',
+        dl_status: '直接下載 · 不跳轉網盤',
         dl_under: '微信內開啟請點右上角「···」用瀏覽器開啟。',
         dl_info: '資訊',
         dl_version: '版本',
@@ -1223,7 +1218,7 @@
         dl_lead: 'A lightweight browser built on GeckoView. Web pages render like on desktop, and tabs are restored automatically if closed unexpectedly.',
         dl_download: 'Download',
         dl_btn: 'Download APK · 96.9 MB',
-        dl_status: '8-thread accelerated download · no third-party link',
+        dl_status: 'Direct download · no third-party link',
         dl_under: 'Opening in WeChat? Tap “···” and open in browser.',
         dl_info: 'Information',
         dl_version: 'Version',
@@ -1278,7 +1273,7 @@
         dl_lead: 'A lightweight browser built on GeckoView. Web pages render like on desktop, and tabs are restored automatically if closed unexpectedly.',
         dl_download: 'Download',
         dl_btn: 'Download APK · 96.9 MB',
-        dl_status: '8-thread accelerated download · no third-party link',
+        dl_status: 'Direct download · no third-party link',
         dl_under: 'Opening in WeChat? Tap “···” and open in browser.',
         dl_info: 'Information',
         dl_version: 'Version',
@@ -1333,7 +1328,7 @@
         dl_lead: "Un navigateur léger basé sur GeckoView. Les pages s'affichent comme sur ordinateur et les onglets sont restaurés automatiquement.",
         dl_download: 'Télécharger',
         dl_btn: "Télécharger l'APK · 96,9 Mo",
-        dl_status: 'Téléchargement accéléré sur 8 threads · aucun lien tiers',
+        dl_status: 'Téléchargement direct · aucun lien tiers',
         dl_under: 'Ouvert dans WeChat ? Appuyez sur «···» et ouvrez dans le navigateur.',
         dl_info: 'Informations',
         dl_version: 'Version',
@@ -1388,7 +1383,7 @@
         dl_lead: 'Ein leichter Browser auf GeckoView-Basis. Seiten werden wie am Desktop dargestellt, und Tabs werden nach unerwartetem Schließen automatisch wiederhergestellt.',
         dl_download: 'Herunterladen',
         dl_btn: 'APK herunterladen · 96,9 MB',
-        dl_status: '8-Thread-beschleunigter Download · kein Drittanbieter-Link',
+        dl_status: 'Direkter Download · kein Drittanbieter-Link',
         dl_under: 'In WeChat geöffnet? Tippe auf „···“ und öffne im Browser.',
         dl_info: 'Informationen',
         dl_version: 'Version',
@@ -1443,7 +1438,7 @@
         dl_lead: 'GeckoView ベースの軽量ブラウザ。ウェブページはデスクトップと同じように描画され、タブが予期せず閉じても自動で復元されます。',
         dl_download: 'ダウンロード',
         dl_btn: 'APK をダウンロード · 96.9 MB',
-        dl_status: '8 スレッド並列ダウンロード · サードパーティリンクなし',
+        dl_status: '直接ダウンロード · サードパーティリンクなし',
         dl_under: 'WeChat で開いている場合は「···」をタップしてブラウザで開いてください。',
         dl_info: '情報',
         dl_version: 'バージョン',
@@ -1498,7 +1493,7 @@
         dl_lead: 'GeckoView 기반의 가벼운 브라우저입니다. 웹 페이지가 데스크톱과 동일하게 표시되며, 탭이 예기치 않게 닫혀도 자동으로 복원됩니다.',
         dl_download: '다운로드',
         dl_btn: 'APK 다운로드 · 96.9 MB',
-        dl_status: '8스레드 가속 다운로드 · 타사 링크 없음',
+        dl_status: '직접 다운로드 · 타사 링크 없음',
         dl_under: 'WeChat에서 열었다면 «···»를 눌러 브라우저에서 여세요.',
         dl_info: '정보',
         dl_version: '버전',
@@ -1553,7 +1548,7 @@
         dl_lead: 'Un navegador ligero basado en GeckoView. Las páginas se muestran como en escritorio y las pestañas se restauran automáticamente si se cierran.',
         dl_download: 'Descargar',
         dl_btn: 'Descargar APK · 96,9 MB',
-        dl_status: 'Descarga acelerada en 8 hilos · sin enlaces de terceros',
+        dl_status: 'Descarga directa · sin enlaces de terceros',
         dl_under: '¿Abierto en WeChat? Pulsa «···» y abre en el navegador.',
         dl_info: 'Información',
         dl_version: 'Versión',
@@ -1608,7 +1603,7 @@
         dl_lead: 'Лёгкий браузер на базе GeckoView. Страницы отображаются как на компьютере, а вкладки восстанавливаются автоматически после закрытия.',
         dl_download: 'Скачать',
         dl_btn: 'Скачать APK · 96,9 МБ',
-        dl_status: 'Ускоренная загрузка в 8 потоков · без сторонних ссылок',
+        dl_status: 'Прямая загрузка · без сторонних ссылок',
         dl_under: 'Открыто в WeChat? Нажмите «···» и откройте в браузере.',
         dl_info: 'Информация',
         dl_version: 'Версия',
@@ -2085,110 +2080,5 @@
     requestAnimationFrame(function () { root.classList.remove('preload'); });
   });
 </script>
-
-<script>
-(function(){
-  var btn = document.getElementById('dl-btn');
-  if(!btn || !window.fetch) return;  // 老浏览器走原生 <a download>
-  var bar = document.getElementById('dl-bar');
-  var stat = document.getElementById('dl-stat');
-  var url = btn.getAttribute('data-url');
-  var total = parseInt(btn.getAttribute('data-size'),10) || 0;
-  var fname = btn.getAttribute('download') || 'SwiftNav.apk';
-  var PARTS = 8;
-  var running = false, fallbackDone = false;
-
-  function fmt(n){ return (n/1048576).toFixed(1)+' MB'; }
-  function setStat(t){ if(stat) stat.textContent = t; }
-  function setBar(p){ if(bar) bar.style.width = Math.max(0,Math.min(100,p)).toFixed(1)+'%'; }
-  // 取当前语言的动态文案（i18n 主脚本把语言写在 documentElement.lang）
-  function T(key){
-    try {
-      var code = document.documentElement.lang || 'zh-CN';
-      var dict = (window.I18N && (I18N[code] || I18N['en-US'])) || null;
-      if(dict && dict.swiftdl && dict.swiftdl[key]) return dict.swiftdl[key];
-    } catch(e){}
-    return '';
-  }
-
-  function fallback(reason){
-    if(fallbackDone) return;
-    fallbackDone = true;
-    btn.disabled = false;
-    setBar(0);
-    setStat(T('dl_fallback') || '加速不可用 · 正在用普通方式下载');
-    var a = document.createElement('a');
-    a.href = url; a.download = fname;
-    document.body.appendChild(a); a.click(); a.remove();
-  }
-
-  btn.addEventListener('click', function(e){
-    e.preventDefault();
-    if(running) return;
-    running = true;
-    btn.disabled = true;
-    setBar(0);
-    setStat((T('dl_connecting') || '正在建立连接…') + ' ' + PARTS);
-
-    fetch(url, {headers:{Range:'bytes=0-0'}, cache:'no-store'})
-      .then(function(r){
-        if(r.status !== 206) throw new Error('no-range-'+r.status);
-        return r.arrayBuffer().then(function(){ return r.headers.get('Content-Range'); });
-      })
-      .then(function(cr){
-        var m = cr && cr.match(/\/(\d+)/);
-        if(m && +m[1] > 0) total = +m[1];
-        if(!total) throw new Error('no-size');
-        var chunk = Math.ceil(total / PARTS);
-        var got = 0, bufs = new Array(PARTS), jobs = [];
-
-        setStat((T('dl_progress') || '并行下载中') + ' · ' + PARTS + ' · ' + fmt(total));
-
-        for(var i=0;i<PARTS;i++){
-          (function(idx){
-            var start = idx*chunk;
-            var end = Math.min(total-1, start+chunk-1);
-            if(start > end){ bufs[idx] = new ArrayBuffer(0); return; }
-            jobs.push(
-              fetch(url, {headers:{Range:'bytes='+start+'-'+end}, cache:'no-store'})
-                .then(function(rr){
-                  if(rr.status !== 206 && rr.status !== 200) throw new Error('part-'+rr.status);
-                  return rr.arrayBuffer();
-                })
-                .then(function(ab){
-                  bufs[idx] = ab;
-                  got++;
-                  var pct = Math.round(got/PARTS*100);
-                  setBar(pct);
-                  setStat((T('dl_progress') || '并行下载中') + ' · ' + PARTS + ' · ' + pct + '%');
-                })
-            );
-          })(i);
-        }
-
-        return Promise.all(jobs).then(function(){
-          var sum = 0;
-          for(var k=0;k<bufs.length;k++) sum += (bufs[k] ? bufs[k].byteLength : 0);
-          if(sum !== total) throw new Error('size-mismatch-'+sum);
-          setStat(T('dl_merging') || '合并文件中…');
-          var blob = new Blob(bufs, {type:'application/vnd.android.package-archive'});
-          var obj = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = obj; a.download = fname;
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function(){ URL.revokeObjectURL(obj); }, 60000);
-          setBar(100);
-          setStat((T('dl_done') || '下载完成') + ' · ' + fmt(total) + ' · ' + (T('dl_done_suffix') || '已保存到下载目录'));
-          running = false;
-        });
-      })
-      .catch(function(err){
-        running = false;
-        fallback(err && err.message);
-      });
-  });
-})();
-</script>
-
 </body>
 </html>
