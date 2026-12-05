@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>速舟 SWIFTNAV · CYH CLOUD</title>
+<meta name="description" content="速舟 163.0 安卓版下载，基于 GeckoView 内核，96.9 MB，支持 arm64-v8a 设备。">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f2f2f2;
+    --dim: #8a8a8a;
+    --line: #232323;
+    --btn: #f2f2f2;
+    --btn-fg: #0a0a0a;
+    --btn-hover: #cfcfcf;
+    --dot: #b3f240;
+  }
+  /* 固定深色，不跟随系统；全站零圆角、零高光、零渐变 */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.85 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--line); color: var(--fg); }
+
+  /* 顶栏：与主站 cyhcloud.com 同款 logo */
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-weight: 700; letter-spacing: .04em; color: var(--fg);
+  }
+  .logo-dot {
+    width: 10px; height: 10px; flex: none;
+    background: var(--dot);
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+  .brand { color: var(--dim); letter-spacing: .06em; }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-dot { animation: none; }
+  }
+
+  /* 桌面两栏；窄屏回退单栏 */
+  main {
+    max-width: 1080px; margin: 0 auto;
+    padding: 72px 32px 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    column-gap: 76px;
+  }
+  .col-right { padding-top: 6px; }
+
+  /* 标题区 */
+  .hero { padding-bottom: 44px; }
+  h1 {
+    font-size: clamp(46px, 6vw, 76px);
+    line-height: 1.1; font-weight: 700; letter-spacing: .04em;
+  }
+  .kicker {
+    margin-top: 14px;
+    font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--dim);
+  }
+  .lead {
+    margin-top: 26px; max-width: 30em;
+    font-size: 15.5px; color: var(--dim); line-height: 1.95;
+  }
+
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  .label {
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 22px;
+  }
+
+  /* 下载按钮 */
+  .btn {
+    display: block; width: 100%;
+    padding: 22px 20px;
+    background: var(--btn); color: var(--btn-fg);
+    text-align: center; text-decoration: none;
+    font-size: 17px; font-weight: 700; letter-spacing: .04em;
+    transition: background-color .14s;
+  }
+  .btn:hover { background: var(--btn-hover); }
+  .btn:active { background: var(--btn); }
+
+  .under {
+    margin-top: 14px; font-size: 12.5px; color: var(--dim);
+    line-height: 1.8;
+  }
+
+  /* 信息行 */
+  .rows { margin-top: 0; }
+  .row {
+    display: flex; justify-content: space-between; gap: 20px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .row:first-child { border-top: 1px solid var(--line); }
+  .row dt { color: var(--dim); flex: none; }
+  .row dd { color: var(--fg); text-align: right; font-variant-numeric: tabular-nums; }
+  .row.wide { flex-direction: column; gap: 8px; }
+  .row.wide dd { text-align: left; }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px; word-break: break-all; line-height: 1.7; color: var(--dim);
+  }
+
+  ol { list-style: none; counter-reset: s; }
+  ol li {
+    counter-increment: s;
+    position: relative;
+    padding: 13px 0 13px 34px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px; color: var(--dim);
+  }
+  ol li:first-child { border-top: 1px solid var(--line); }
+  ol li::before {
+    content: counter(s, decimal-leading-zero);
+    position: absolute; left: 0; top: 13px;
+    font-size: 12px; color: #4a4a4a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    margin-top: 30px;
+    font-size: 13px; color: var(--dim); line-height: 1.85;
+  }
+
+  footer {
+    max-width: 1080px; margin: 0 auto;
+    padding: 30px 32px 48px;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-size: 13px; color: var(--dim);
+  }
+  footer a:hover { color: var(--fg); }
+
+  @media (max-width: 860px) {
+    main {
+      display: block;
+      max-width: 600px;
+      padding: 52px 22px 24px;
+    }
+    .col-right { padding-top: 0; }
+    h1 { font-size: 44px; }
+    footer { padding: 28px 22px 44px; }
+  }
+  @media (max-width: 520px) {
+    header { padding: 18px 22px; }
+    h1 { font-size: 38px; }
+    .lead { font-size: 15px; }
+    .row { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="https://www.cyhcloud.com/home" class="logo">cyhcloud.com<span class="logo-dot" aria-hidden="true"></span></a>
+  <span class="brand">速舟 · SwiftNav</span>
+</header>
+
+<main>
+  <div class="col-left">
+    <div class="hero">
+      <h1>速舟</h1>
+      <p class="kicker">SwiftNav · Android Browser</p>
+      <p class="lead">
+        基于 GeckoView 内核的轻量浏览器。<br>
+        网页渲染与桌面端一致，标签页意外关闭后自动恢复。
+      </p>
+    </div>
+
+    <section>
+      <p class="label">Download</p>
+      <a class="btn"
+         href="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
+         download="SwiftNav-163.0.20261203.6-arm64-v8a.apk">
+        下载 APK · 96.9 MB
+      </a>
+      <p class="under">
+        点击直接下载，不跳转网盘。<br>
+        微信内打开请点右上角「···」用浏览器打开。
+      </p>
+    </section>
+  </div>
+
+  <div class="col-right">
+    <section>
+      <p class="label">Information</p>
+      <div class="rows">
+        <dl class="row"><dt>版本</dt><dd>163.0.20261203.6</dd></dl>
+        <dl class="row"><dt>大小</dt><dd>96.9 MB / 101,561,866 字节</dd></dl>
+        <dl class="row"><dt>系统</dt><dd>Android 8.0+</dd></dl>
+        <dl class="row"><dt>架构</dt><dd>arm64-v8a</dd></dl>
+        <dl class="row wide"><dt>SHA-256</dt><dd class="mono">fa3b0e5da3808197d9efb8dfcefd2e84876954dfd0affb6f8904e175cdf87e02</dd></dl>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">Install</p>
+      <ol>
+        <li>点击上方按钮下载 APK</li>
+        <li>在通知栏或「文件管理 → 下载」中打开</li>
+        <li>提示禁止安装时，去设置允许「来自此来源的应用」</li>
+        <li>安装后首次启动需要几秒初始化内核</li>
+      </ol>
+      <p class="note">
+        安装包未上架应用商店，首次安装时系统可能提示「未知来源」或「未经安全检测」，属正常现象。
+      </p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>速舟 · 独立开发</span>
+  <span><a href="privacy.html">隐私政策</a></span>
+</footer>
+
+</body>
+</html>

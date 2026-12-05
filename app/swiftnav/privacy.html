@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>速舟 隐私政策</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --fg: #f2f2f2;
+    --dim: #8a8a8a;
+    --line: #232323;
+    --dot: #b3f240;
+  }
+  /* 固定深色，不跟随系统；全站零圆角、零高光、零渐变 */
+  * {
+    box-sizing: border-box;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.85 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--line); color: var(--fg); }
+
+  /* 顶栏：与下载页、主站同款 logo */
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    max-width: 760px; margin: 0 auto;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .logo {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-weight: 700; letter-spacing: .04em; color: var(--fg); text-decoration: none;
+  }
+  .logo-dot {
+    width: 10px; height: 10px; flex: none;
+    background: var(--dot);
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+  .brand { color: var(--dim); letter-spacing: .06em; }
+  @media (prefers-reduced-motion: reduce) { .logo-dot { animation: none; } }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 28px 96px;
+  }
+  @media (max-width: 600px) {
+    header { padding: 18px 22px; }
+    main { padding: 44px 22px 80px; }
+  }
+  h1 {
+    font-size: 27px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+    letter-spacing: .02em;
+    font-weight: 700;
+  }
+  .updated {
+    color: var(--dim);
+    font-size: 12.5px;
+    margin: 0 0 38px;
+    letter-spacing: .04em;
+  }
+  h2 {
+    font-size: 16px;
+    margin: 44px 0 14px;
+    letter-spacing: .02em;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  p { margin: 0 0 15px; }
+  ul { margin: 0 0 15px; padding-left: 20px; }
+  li { margin: 7px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 20px;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 12px 11px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    color: var(--dim);
+    font-weight: 500;
+    font-size: 12.5px;
+    letter-spacing: .04em;
+  }
+  .lead {
+    font-size: 16px;
+    padding: 2px 0 2px 18px;
+    border-left: 2px solid #3a3a3a;
+    color: #c8c8c8;
+    margin: 0 0 10px;
+  }
+  a {
+    color: var(--fg); text-decoration: underline;
+    text-decoration-color: #4a4a4a; text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  a:hover { text-decoration-color: var(--fg); }
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 12.5px;
+    line-height: 1.9;
+  }
+  .fill {
+    font-weight: 600;
+    color: var(--fg);
+  }
+</style>
+</head>
+<body>
+<header>
+  <a href="https://www.cyhcloud.com/home" class="logo">cyhcloud.com<span class="logo-dot" aria-hidden="true"></span></a>
+  <span class="brand">速舟 · SwiftNav</span>
+</header>
+<main>
+
+  <h1>速舟 隐私政策</h1>
+  <p class="updated">生效日期：<span class="fill">2026 年 12 月 4 日</span>　·　版本 1.0</p>
+
+  <p class="lead">
+    速舟是一个本地运行的浏览器。你的浏览记录、书签、下载记录只保存在你自己的手机上，
+    我们不会上传、不会备份，也无法读取。
+  </p>
+
+  <h2>一、我们是谁</h2>
+  <p>
+    速舟（以下简称“本应用”）由 <span class="fill">速舟开发者</span> 独立开发并发布。
+    本政策的固定发布地址为
+    <a href="https://www.cyhcloud.com/app/swiftnav/privacy.html">www.cyhcloud.com/app/swiftnav/privacy.html</a>。
+    本政策说明本应用在你使用过程中如何处理信息。
+    如对本政策有疑问，可通过文末的方式联系我们。
+  </p>
+
+  <h2>二、我们不收集的信息</h2>
+  <p>本应用没有账号体系，不需要注册登录，因此我们不收集、不存储、不传输以下信息：</p>
+  <ul>
+    <li>你的姓名、手机号、邮箱、身份证号等身份信息</li>
+    <li>你访问过的网址、搜索过的关键词、页面内容</li>
+    <li>你的通讯录、短信、照片、位置、设备标识符（IMEI、Android ID、OAID 等）</li>
+    <li>应用使用行为、点击路径、停留时长等统计埋点</li>
+  </ul>
+  <p>本应用不含任何广告 SDK、统计分析 SDK 或第三方推送 SDK。</p>
+
+  <h2>三、保存在你设备上的数据</h2>
+  <p>以下数据仅写入本应用的私有存储空间，卸载应用即随之删除，不会离开你的设备：</p>
+  <table>
+    <thead>
+      <tr><th>数据</th><th>用途</th><th>存放位置</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>书签</td><td>你主动添加的网址</td><td>应用私有目录</td></tr>
+      <tr><td>浏览历史</td><td>地址栏输入时补全、历史列表</td><td>应用私有目录</td></tr>
+      <tr><td>标签页存档</td><td>下次打开时恢复上次的页面</td><td>应用私有目录</td></tr>
+      <tr><td>下载记录</td><td>下载中心列表与进度</td><td>应用私有目录</td></tr>
+      <tr><td>设置项</td><td>主题、主页、搜索引擎等偏好</td><td>应用私有目录</td></tr>
+      <tr><td>网页缓存与 Cookie</td><td>加快页面加载、保持登录状态</td><td>应用私有目录</td></tr>
+    </tbody>
+  </table>
+  <p>
+    无痕模式下产生的历史记录与 Cookie 不会写入上述存储，关闭标签后即清除。
+    你可以在「设置 → 清除数据」中随时删除全部本地数据。
+  </p>
+
+  <h2>四、下载的文件</h2>
+  <p>
+    你主动下载的文件保存在系统「下载」目录（Android 10 及以上通过系统媒体库写入）。
+    这些文件属于你的个人文件，本应用不会读取其内容，也不会上传。
+  </p>
+
+  <h2>五、权限说明</h2>
+  <p>本应用申请的每一项系统权限都对应明确的功能，不使用与功能无关的权限：</p>
+  <table>
+    <thead>
+      <tr><th>权限</th><th>用途</th><th>触发时机</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>网络访问（INTERNET）</td><td>加载网页、下载文件</td><td>打开网页时</td></tr>
+      <tr><td>查看网络状态（ACCESS_NETWORK_STATE）</td><td>断网时给出提示，避免无意义加载</td><td>加载页面前</td></tr>
+      <tr><td>通知（POST_NOTIFICATIONS）</td><td>显示下载进度与完成提醒</td><td>开始下载时询问</td></tr>
+      <tr><td>前台服务（FOREGROUND_SERVICE）</td><td>切到后台时继续下载，不被系统中断</td><td>开始下载时</td></tr>
+      <tr><td>写入存储（WRITE_EXTERNAL_STORAGE）</td><td>Android 9 及以下把文件存入「下载」目录</td><td>开始下载时询问</td></tr>
+    </tbody>
+  </table>
+  <p>
+    本应用不申请定位、相机、麦克风、通讯录、短信、通话记录等权限。
+    网页如需使用这些能力，会被直接拒绝。
+  </p>
+
+  <h2>六、网页内容与第三方</h2>
+  <p>
+    网页由内置的 GeckoView 渲染引擎（Mozilla 开源项目，MPL 2.0）在本地渲染，
+    不依赖系统 WebView，也不经过我们的服务器中转。
+    你访问的网站可能自行收集信息，这部分适用该网站自己的隐私政策，不在本政策范围内。
+  </p>
+  <p>
+    本应用未集成任何数据上传组件。渲染引擎在本地产生的运行指标只留在你的设备上，
+    不会发送给 Mozilla 或任何第三方；本应用也不接入任何崩溃统计服务。
+  </p>
+
+  <h2>七、数据共享与对外提供</h2>
+  <p>
+    我们不出售、不出租、不交换你的任何数据。除以下情形外，不会向第三方提供：
+  </p>
+  <ul>
+    <li>你主动通过系统分享功能把网页链接或文件分享给其他应用</li>
+    <li>依据法律法规要求，或应司法机关、行政机关的合法要求</li>
+  </ul>
+
+  <h2>八、你的权利</h2>
+  <p>你对自己的数据有完全的控制权：</p>
+  <ul>
+    <li><strong>查看</strong>：书签、历史、下载记录均在应用内可直接查看</li>
+    <li><strong>删除</strong>：设置 → 清除数据，可一键清空全部本地数据</li>
+    <li><strong>撤回同意</strong>：卸载应用即删除全部数据，无需另行申请</li>
+  </ul>
+  <p>由于我们本身不持有你的数据，因此不存在「向服务器申请删除」这一环节。</p>
+
+  <h2>九、未成年人保护</h2>
+  <p>
+    本应用不面向未成年人单独提供服务，也不主动收集未成年人的个人信息。
+    未满 18 周岁的用户应在监护人指导下使用本应用；
+    监护人如发现未成年人使用，可随时卸载应用以清除全部本地数据。
+  </p>
+
+  <h2>十、数据安全</h2>
+  <p>
+    本应用的数据存放在系统分配给应用的沙盒目录中，其他应用无法读取。
+    由于数据不离开设备，不存在服务器端泄露的风险；
+    但设备丢失或被他人解锁时，本地数据可能被查看，建议为手机设置锁屏密码。
+  </p>
+
+  <h2>十一、本政策的更新</h2>
+  <p>
+    功能调整导致数据处理方式变化时，我们会更新本政策并修改文首的生效日期。
+    涉及重大变更时，会在应用内以弹窗方式再次征得你的同意。
+  </p>
+
+  <h2>十二、联系我们</h2>
+  <p>
+    对本政策有任何疑问、意见或投诉，可通过以下方式联系：<br>
+    邮箱：<span class="fill"><a href="mailto:chengyouhang@cyhcloud.com">chengyouhang@cyhcloud.com</a></span><br>
+    我们会在收到后 15 个工作日内答复。
+  </p>
+
+  <footer>
+    速舟 · 基于 Mozilla GeckoView（MPL 2.0）<br>
+    <a href="./">返回下载页</a>　·　本页面可离线保存，内容以线上版本为准。
+  </footer>
+
+</main>
+</body>
+</html>
