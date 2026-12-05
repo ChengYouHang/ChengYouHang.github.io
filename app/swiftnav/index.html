@@ -839,6 +839,10 @@
     transition: opacity .14s;
   }
   .btn:hover { opacity: .82; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .dl-progress { height: 3px; background: var(--border); margin-top: 14px; }
+  .dl-bar { height: 100%; width: 0; background: var(--hover); transition: width .2s linear; }
+  .dl-stat { margin: 10px 0 0; font-size: 12px; color: var(--dim); min-height: 1.3em; font-variant-numeric: tabular-nums; }
   .under { margin: 14px 0 0; font-size: 12.5px; color: var(--dim); line-height: 1.8; }
   .rows { margin: 0; }
   .row {
@@ -935,9 +939,13 @@
     </div>
     <div class="dl-section">
       <p class="label">Download</p>
-      <a class="btn" href="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
-         download="SwiftNav-163.0.20261203.6-arm64-v8a.apk">下载 APK · 96.9 MB</a>
-      <p class="under">点击直接下载，不跳转网盘。<br>微信内打开请点右上角「···」用浏览器打开。</p>
+      <a class="btn" id="dl-btn" href="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
+         download="SwiftNav-163.0.20261203.6-arm64-v8a.apk"
+         data-url="download/swiftnav-163.0.20261203.6-arm64-v8a.apk"
+         data-size="101561866">下载 APK · 96.9 MB</a>
+      <div class="dl-progress" id="dl-progress"><div class="dl-bar" id="dl-bar"></div></div>
+      <p class="dl-stat" id="dl-stat">8 线程加速下载 · 不跳转网盘</p>
+      <p class="under">微信内打开请点右上角「···」用浏览器打开。</p>
     </div>
   </div>
   <div class="col-right">
@@ -1744,5 +1752,101 @@
     requestAnimationFrame(function () { root.classList.remove('preload'); });
   });
 </script>
+
+<script>
+(function(){
+  var btn = document.getElementById('dl-btn');
+  if(!btn || !window.fetch) return;  // 老浏览器走原生 <a download>
+  var bar = document.getElementById('dl-bar');
+  var stat = document.getElementById('dl-stat');
+  var url = btn.getAttribute('data-url');
+  var total = parseInt(btn.getAttribute('data-size'),10) || 0;
+  var fname = btn.getAttribute('download') || 'SwiftNav.apk';
+  var PARTS = 8;
+  var running = false, fallbackDone = false;
+
+  function fmt(n){ return (n/1048576).toFixed(1)+' MB'; }
+  function setStat(t){ if(stat) stat.textContent = t; }
+  function setBar(p){ if(bar) bar.style.width = Math.max(0,Math.min(100,p)).toFixed(1)+'%'; }
+
+  function fallback(reason){
+    if(fallbackDone) return;
+    fallbackDone = true;
+    btn.disabled = false;
+    setBar(0);
+    setStat('加速不可用 · 正在用普通方式下载');
+    var a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    if(running) return;
+    running = true;
+    btn.disabled = true;
+    setBar(0);
+    setStat('正在建立 '+PARTS+' 路连接…');
+
+    fetch(url, {headers:{Range:'bytes=0-0'}, cache:'no-store'})
+      .then(function(r){
+        if(r.status !== 206) throw new Error('no-range-'+r.status);
+        return r.arrayBuffer().then(function(){ return r.headers.get('Content-Range'); });
+      })
+      .then(function(cr){
+        var m = cr && cr.match(/\/(\d+)/);
+        if(m && +m[1] > 0) total = +m[1];
+        if(!total) throw new Error('no-size');
+        var chunk = Math.ceil(total / PARTS);
+        var got = 0, bufs = new Array(PARTS), jobs = [];
+
+        setStat(PARTS+' 路并行下载中 · '+fmt(total));
+
+        for(var i=0;i<PARTS;i++){
+          (function(idx){
+            var start = idx*chunk;
+            var end = Math.min(total-1, start+chunk-1);
+            if(start > end){ bufs[idx] = new ArrayBuffer(0); return; }
+            jobs.push(
+              fetch(url, {headers:{Range:'bytes='+start+'-'+end}, cache:'no-store'})
+                .then(function(rr){
+                  if(rr.status !== 206 && rr.status !== 200) throw new Error('part-'+rr.status);
+                  return rr.arrayBuffer();
+                })
+                .then(function(ab){
+                  bufs[idx] = ab;
+                  got++;
+                  var pct = Math.round(got/PARTS*100);
+                  setBar(pct);
+                  setStat(PARTS+' 路并行下载中 · '+pct+'%');
+                })
+            );
+          })(i);
+        }
+
+        return Promise.all(jobs).then(function(){
+          var sum = 0;
+          for(var k=0;k<bufs.length;k++) sum += (bufs[k] ? bufs[k].byteLength : 0);
+          if(sum !== total) throw new Error('size-mismatch-'+sum);
+          setStat('合并文件中…');
+          var blob = new Blob(bufs, {type:'application/vnd.android.package-archive'});
+          var obj = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = obj; a.download = fname;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){ URL.revokeObjectURL(obj); }, 60000);
+          setBar(100);
+          setStat('下载完成 · '+fmt(total)+' · 已保存到下载目录');
+          running = false;
+        });
+      })
+      .catch(function(err){
+        running = false;
+        fallback(err && err.message);
+      });
+  });
+})();
+</script>
+
 </body>
 </html>
