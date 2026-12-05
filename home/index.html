@@ -812,25 +812,33 @@
   }
 
   /* ---------- 软件板块 ---------- */
-  .software-section { width: 100%; margin-top: 64px; text-align: left; }
+  .software-section { width: 100%; margin-top: 40px; text-align: left; }
   .section-title {
-    margin: 0 0 20px; font-size: 12px; font-weight: 700;
+    margin: 0 0 16px; font-size: 12px; font-weight: 700;
     letter-spacing: .22em; text-transform: uppercase; color: var(--dim);
   }
   .sw-card {
-    display: block; width: 100%; padding: 22px 24px;
+    display: flex; align-items: flex-start; gap: 18px; width: 100%; padding: 22px 24px;
     border: 1px solid var(--border); text-decoration: none;
     transition: border-color .16s, background .16s;
   }
   .sw-card:hover { border-color: var(--hover); background: rgba(127,127,127,.06); }
+  .sw-icon {
+    flex: none; width: 52px; height: 52px;
+    background: var(--hover); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 30px; font-weight: 800; line-height: 1;
+  }
+  .sw-body { flex: 1; min-width: 0; }
   .sw-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .sw-name { font-size: 21px; font-weight: 800; color: var(--hover); }
   .sw-en {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 11px; letter-spacing: .16em; color: var(--dim);
   }
-  .sw-desc { display: block; margin-top: 12px; font-size: 14px; line-height: 1.85; color: var(--muted); }
-  .sw-view { display: block; margin-top: 16px; font-size: 12.5px; font-weight: 700; color: var(--hover); }
+  .sw-desc { display: block; margin-top: 10px; font-size: 14px; line-height: 1.85; color: var(--muted); }
+  .sw-view { display: block; margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--hover); }
 
 </style>
 </head>
@@ -892,9 +900,12 @@
   <section id="software" class="software-section">
     <h2 class="section-title" data-i18n="software.title">Software</h2>
     <a class="sw-card" href="https://www.cyhcloud.com/app/swiftnav/">
-      <span class="sw-head"><span class="sw-name" data-i18n="software.name">SwiftNav</span><span class="sw-en">SwiftNav</span></span>
-      <span class="sw-desc" data-i18n="software.desc"></span>
-      <span class="sw-view" data-i18n="software.view">View download →</span>
+      <span class="sw-icon" aria-hidden="true">C</span>
+      <span class="sw-body">
+        <span class="sw-head"><span class="sw-name" data-i18n="software.name">SwiftNav</span><span class="sw-en">SwiftNav</span></span>
+        <span class="sw-desc" data-i18n="software.desc"></span>
+        <span class="sw-view" data-i18n="software.view">View download →</span>
+      </span>
     </a>
   </section>
 </main>
