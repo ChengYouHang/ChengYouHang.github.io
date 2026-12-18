@@ -22,11 +22,10 @@
 <meta name="twitter:description" content="速舟 163.0 安卓版下载，基于 GeckoView 内核，96.9 MB，支持 arm64-v8a 设备。">
 <meta name="twitter:image" content="https://www.cyhcloud.com/home/assets/og.png">
 
-<!-- favicon：跟随系统深浅色，浅色标签栏里不再是一块黑 -->
-<link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d1117'/%3E%3Ctext x='8' y='12' font-family='monospace' font-size='11' fill='%23c9d1d9' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-<link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ffffff'/%3E%3Ctext x='8' y='12' font-family='monospace' font-size='11' fill='%231f2328' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<!-- favicon：CF 验证页读取站点根 /favicon.ico；正常页面用深浅双版本 SVG -->
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <script>
   // 主题在首帧前定好，避免闪白；脏值兜底
   (function () {
@@ -372,8 +371,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
+    margin-bottom: 4px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
   }
 
   .m-theme {
@@ -532,7 +532,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: center;
   }
 
@@ -815,10 +815,7 @@
   .sw-card:hover { border-color: var(--hover); background: rgba(127,127,127,.06); }
   .sw-icon {
     flex: none; width: 52px; height: 52px;
-    background: var(--hover); color: var(--bg);
-    display: flex; align-items: center; justify-content: center;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 30px; font-weight: 800; line-height: 1;
+    object-fit: contain; display: block;
   }
   .sw-body { flex: 1; min-width: 0; }
   .sw-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -844,6 +841,8 @@
   .col-right { padding-top: 6px; width: 100%; }
   .col-left { width: 100%; }
   .hero { padding-bottom: 8px; }
+  .hero-title-row { display: flex; align-items: center; gap: 18px; }
+  .hero-logo { flex: none; width: 64px; height: 64px; object-fit: contain; display: block; }
   .hero h1 {
     margin: 0;
     font-size: clamp(46px, 6vw, 76px);
@@ -903,6 +902,8 @@
     .hero h1 { font-size: 44px; }
   }
   @media (max-width: 520px) {
+    .hero-title-row { gap: 12px; }
+    .hero-logo { width: 48px; height: 48px; }
     .hero h1 { font-size: 38px; }
     .lead { font-size: 15px; }
     .row { font-size: 13.5px; }
@@ -941,14 +942,7 @@
 
 <div class="mobile-menu" id="mobile-menu">
   <div class="m-links">
-    <a href="https://www.cyhcloud.com/home#mods" data-i18n="nav.mods">模组</a>
-    <a href="https://www.cyhcloud.com/home#software" data-i18n="nav.software">软件</a>
-    <a href="https://www.cyhcloud.com/home#blog" data-i18n="nav.blog">博客</a>
-    <a href="https://www.cyhcloud.com/home#video" data-i18n="nav.video">视频</a>
     <div class="m-actions">
-      <div class="select-wrap">
-        <select data-lang aria-label="Language"></select>
-      </div>
       <div class="m-theme">
         <span data-i18n="ui.theme">主题</span>
         <button class="theme-switch" type="button" role="switch" aria-checked="true"
@@ -956,14 +950,24 @@
           <span class="knob"></span>
         </button>
       </div>
+      <div class="select-wrap">
+        <select data-lang aria-label="Language"></select>
+      </div>
     </div>
+    <a href="https://www.cyhcloud.com/home#mods" data-i18n="nav.mods">模组</a>
+    <a href="https://www.cyhcloud.com/home#software" data-i18n="nav.software">软件</a>
+    <a href="https://www.cyhcloud.com/home#blog" data-i18n="nav.blog">博客</a>
+    <a href="https://www.cyhcloud.com/home#video" data-i18n="nav.video">视频</a>
   </div>
 </div>
 
 <main id="top" class="swiftnav-main">
   <div class="col-left">
     <div class="hero">
-      <h1 data-i18n="software.name">速舟</h1>
+      <div class="hero-title-row">
+        <img class="hero-logo" src="assets/logo.png" alt="">
+        <h1 data-i18n="software.name">速舟</h1>
+      </div>
       <p class="kicker">SwiftNav · Android Browser</p>
       <p class="lead" data-i18n="swiftdl.lead">基于 GeckoView 内核的轻量浏览器。网页渲染与桌面端一致，标签页意外关闭后自动恢复。</p>
     </div>
@@ -1148,7 +1152,7 @@
       }
     },
     'zh-TW': {
-      nav: { mods: '模組', software: '軟體', blog: '部落格', video: '影片' },
+      nav: { mods: '模組', software: '軟體', blog: '博客', video: '影片' },
       ui: { theme: '主題' },
       subtitle: '學生開發者 & Minecraft 模組作者',
       title: '速舟 SWIFTNAV',
@@ -1195,7 +1199,7 @@
         qr: '微信掃碼分享'
       },
       footer: {
-        product: { title: '產品矩陣', mods: '模組', software: '軟體', blog: '部落格', video: '影片' },
+        product: { title: '產品矩陣', mods: '模組', software: '軟體', blog: '博客', video: '影片' },
         dev: { title: '開發者資源', github: 'GitHub 儲存庫', curseforge: 'CurseForge 主頁' },
         about: { title: '關於 CYH', contact: '聯絡我（Email）' },
         copyright: 'Copyright © 2026 CYH. 保留所有權利。',
@@ -1746,18 +1750,31 @@
       '; expires=' + exp.toUTCString() + '; path=/; SameSite=Lax' + secure;
   }
 
-  function hasConsent() { return readCookie(CONSENT_COOKIE) === '1'; }
+  /* CF 验证页偶尔会重置 Cookie，localStorage 作为同域兜底，避免每次验证后重新弹窗 */
+  function readStore(name) {
+    try { return localStorage.getItem('cyh_' + name); } catch (e) { return null; }
+  }
+  function writeStore(name, value) {
+    try { localStorage.setItem('cyh_' + name, value); } catch (e) {}
+  }
+  function hasConsent() {
+    return readCookie(CONSENT_COOKIE) === '1' || readStore('consent') === '1';
+  }
 
   /* 所有偏好统一走这里：没同意就一个字都不写（以后加新偏好也只需调 setPref） */
   function setPref(name, value) {
     if (!hasConsent()) return false;
     writeCookie(name, value, PREF_DAYS);
+    writeStore(name, value);
     return true;
   }
 
   function rememberCurrentPrefs() {
     writeCookie(LANG_COOKIE, root.lang, PREF_DAYS);
-    writeCookie(THEME_COOKIE, root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', PREF_DAYS);
+    writeStore('lang', root.lang);
+    var theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    writeCookie(THEME_COOKIE, theme, PREF_DAYS);
+    writeStore('theme', theme);
   }
 
   function hideCookieNote() {
@@ -1771,6 +1788,7 @@
   /* 默认允许：倒计时走完 = 同意 */
   function acceptCookies() {
     writeCookie(CONSENT_COOKIE, '1', PREF_DAYS);
+    writeStore('consent', '1');
     rememberCurrentPrefs();
     hideCookieNote();
   }
@@ -2063,7 +2081,7 @@
   buildOptions();
 
   /* 已同意过：沿用存下的语言；没同意：跟随浏览器语言 */
-  var storedLang = hasConsent() ? readCookie(LANG_COOKIE) : null;
+  var storedLang = hasConsent() ? (readCookie(LANG_COOKIE) || readStore('lang')) : null;
   var initialLang = storedLang
     ? resolveLanguage(storedLang)
     : resolveLanguage(navigator.language || navigator.userLanguage);
