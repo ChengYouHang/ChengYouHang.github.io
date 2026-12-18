@@ -20,12 +20,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="速舟 SWIFTNAV">
 <meta name="twitter:description" content="速舟 163.0 安卓版下载，基于 GeckoView 内核，96.9 MB，支持 arm64-v8a 设备。">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <meta name="twitter:image" content="https://www.cyhcloud.com/home/assets/og.png">
 
-<!-- favicon：CF 验证页读取站点根 /favicon.ico；正常页面用深浅双版本 SVG -->
-<link rel="icon" type="image/png" href="assets/logo.png">
-<link rel="icon" type="image/png" href="assets/logo.png">
-<link rel="icon" type="image/png" href="assets/logo.png">
+<!-- favicon：唯一图标 C。ico 供 CF 验证页读取，SVG 在正常页面随深浅色自动切换（内部处理，不再拆多份） -->
 <script>
   // 主题在首帧前定好，避免闪白；脏值兜底
   (function () {
@@ -428,6 +426,9 @@
     transform: none;
     transition-delay: 0s;
   }
+  .nav-panel .panel-inner { max-width: 1080px; height: 100%; margin: 0 auto; padding: 20px 32px; }
+  .nav-panel .pane { display: none; }
+  .nav-panel .pane.active { display: block; }
 
   /* ---------- 分享（按当前语言接入当地主流渠道） ---------- */
   .share-wrap { position: relative; }
@@ -918,10 +919,10 @@
     <a href="https://www.cyhcloud.com/home" class="logo">cyhcloud.com<span class="logo-dot" aria-hidden="true"></span></a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="https://www.cyhcloud.com/home#mods" data-i18n="nav.mods">模组</a><span class="sep" aria-hidden="true">|</span>
-      <a href="https://www.cyhcloud.com/home#software" data-i18n="nav.software">软件</a><span class="sep" aria-hidden="true">|</span>
-      <a href="https://www.cyhcloud.com/home#blog" data-i18n="nav.blog">博客</a><span class="sep" aria-hidden="true">|</span>
-      <a href="https://www.cyhcloud.com/home#video" data-i18n="nav.video">视频</a>
+      <a href="https://www.cyhcloud.com/home#mods" data-panel="mods" data-i18n="nav.mods">模组</a><span class="sep" aria-hidden="true">|</span>
+      <a href="https://www.cyhcloud.com/app/swiftnav/" data-panel="software" data-i18n="nav.software">软件</a><span class="sep" aria-hidden="true">|</span>
+      <a href="https://www.cyhcloud.com/home#blog" data-panel="blog" data-i18n="nav.blog">博客</a><span class="sep" aria-hidden="true">|</span>
+      <a href="https://www.cyhcloud.com/home#video" data-panel="video" data-i18n="nav.video">视频</a>
     </nav>
 
     <div class="nav-actions">
@@ -937,7 +938,20 @@
     <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu"
             aria-expanded="false" aria-controls="mobile-menu">&#8801;</button>
   </div>
-  <div class="nav-panel" id="nav-panel" aria-hidden="true"></div>
+  <div class="nav-panel" id="nav-panel" aria-hidden="true">
+    <div class="panel-inner">
+      <div class="pane" data-pane="software">
+        <a class="sw-card" href="https://www.cyhcloud.com/app/swiftnav/">
+          <img class="sw-icon" src="assets/logo.png" alt="">
+          <span class="sw-body">
+            <span class="sw-head"><span class="sw-name" data-i18n="software.name">SwiftNav</span><span class="sw-en">SwiftNav</span></span>
+            <span class="sw-desc" data-i18n="software.desc"></span>
+            <span class="sw-view" data-i18n="software.view">View download →</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu">
@@ -955,7 +969,7 @@
       </div>
     </div>
     <a href="https://www.cyhcloud.com/home#mods" data-i18n="nav.mods">模组</a>
-    <a href="https://www.cyhcloud.com/home#software" data-i18n="nav.software">软件</a>
+    <a href="https://www.cyhcloud.com/app/swiftnav/" data-i18n="nav.software">软件</a>
     <a href="https://www.cyhcloud.com/home#blog" data-i18n="nav.blog">博客</a>
     <a href="https://www.cyhcloud.com/home#video" data-i18n="nav.video">视频</a>
   </div>
@@ -1012,7 +1026,7 @@
         <h2 data-i18n="footer.product.title">产品矩阵</h2>
         <ul>
           <li><a href="https://www.cyhcloud.com/home#mods" data-i18n="footer.product.mods">模组</a></li>
-          <li><a href="https://www.cyhcloud.com/home#software" data-i18n="footer.product.software">软件</a></li>
+          <li><a href="https://www.cyhcloud.com/app/swiftnav/" data-i18n="footer.product.software">软件</a></li>
           <li><a href="https://www.cyhcloud.com/home#blog" data-i18n="footer.product.blog">博客</a></li>
           <li><a href="https://www.cyhcloud.com/home#video" data-i18n="footer.product.video">视频</a></li>
         </ul>
@@ -1905,13 +1919,26 @@
 
   window.addEventListener('resize', syncMenuState);
 
-  /* ---------- 导航悬停大面板（面板内容待加，先做容器与动效） ---------- */
+  /* ---------- 导航悬停大面板（按栏目显示对应内容，无内容的栏目不弹） ---------- */
   var headerEl = document.querySelector('.header');
   var navLinksEl = document.querySelector('.nav-links');
   var navPanel = document.getElementById('nav-panel');
   var navCloseTimer = null;
 
-  function openNavPanel() {
+  function showPane(key) {
+    var found = false;
+    var panes = navPanel.querySelectorAll('.pane');
+    for (var i = 0; i < panes.length; i++) {
+      var on = panes[i].getAttribute('data-pane') === key;
+      panes[i].classList.toggle('active', on);
+      if (on) found = true;
+    }
+    return found;
+  }
+
+  function openNavPanel(key) {
+    // 该栏目若无内容，不弹空面板
+    if (!showPane(key)) return;
     if (navCloseTimer) { clearTimeout(navCloseTimer); navCloseTimer = null; }
     headerEl.classList.add('nav-open');
     navPanel.setAttribute('aria-hidden', 'false');
@@ -1927,11 +1954,19 @@
   }
 
   if (navLinksEl && navPanel) {
-    navLinksEl.addEventListener('mouseenter', openNavPanel);
+    var navItems = navLinksEl.querySelectorAll('a[data-panel]');
+    for (var i = 0; i < navItems.length; i++) {
+      (function (item) {
+        var key = item.getAttribute('data-panel');
+        item.addEventListener('mouseenter', function () { openNavPanel(key); });
+        item.addEventListener('focus', function () { openNavPanel(key); });
+      })(navItems[i]);
+    }
     navLinksEl.addEventListener('mouseleave', scheduleNavClose);
-    navLinksEl.addEventListener('focusin', openNavPanel);
     navLinksEl.addEventListener('focusout', scheduleNavClose);
-    navPanel.addEventListener('mouseenter', openNavPanel);
+    navPanel.addEventListener('mouseenter', function () {
+      if (navCloseTimer) { clearTimeout(navCloseTimer); navCloseTimer = null; }
+    });
     navPanel.addEventListener('mouseleave', scheduleNavClose);
   }
 
